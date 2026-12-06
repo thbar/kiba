@@ -10,7 +10,6 @@ jobs:
         os: [ubuntu-latest]
         # see: https://www.ruby-lang.org/en/downloads/branches/
         ruby:
-          - '3.2'
           - '3.3'
           - '3.4'
           - '4.0'
