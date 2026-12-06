@@ -1,5 +1,7 @@
 name: CI build
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   build:
     strategy:
@@ -8,7 +10,6 @@ jobs:
         os: [ubuntu-latest]
         # see: https://www.ruby-lang.org/en/downloads/branches/
         ruby:
-          - '3.2'
           - '3.3'
           - '3.4'
           - '4.0'
@@ -19,7 +20,7 @@ jobs:
           - truffleruby-head
     runs-on: ${{ matrix.os }}
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - uses: ruby/setup-ruby@v1
       with:
         ruby-version: ${{ matrix.ruby }}
