@@ -4,7 +4,7 @@ Rake::TestTask.new(:test) do |t|
   t.pattern = "test/test_*.rb"
 end
 
-# A simple check to verify TruffleRuby installation trick is really in effect
+# Print the exact Ruby in use, to make CI matrix logs easier to read
 task :show_ruby_version do
   puts "Running with #{RUBY_DESCRIPTION}"
 end
