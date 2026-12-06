@@ -25,6 +25,24 @@ class TestParser < Kiba::Test
     assert_equal [some_variable], control.sources[0][:args]
   end
 
+  def test_keyword_arguments_definition
+    control = Kiba.parse do
+      source DummyClass, "has", "args", some: "kwargs"
+    end
+
+    assert_equal %w[has args], control.sources[0][:args]
+    assert_equal({some: "kwargs"}, control.sources[0][:kwargs])
+  end
+
+  def test_explicit_hash_stays_positional
+    control = Kiba.parse do
+      source DummyClass, {some: "hash"}
+    end
+
+    assert_equal [{some: "hash"}], control.sources[0][:args]
+    assert_equal({}, control.sources[0][:kwargs])
+  end
+
   def test_block_transform_definition
     control = Kiba.parse do
       transform { |row| row }
