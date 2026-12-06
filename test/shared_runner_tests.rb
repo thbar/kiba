@@ -156,11 +156,8 @@ module SharedRunnerTests
   end
 
   def test_ruby_3_source_kwargs
-    # NOTE: before Ruby 3 kwargs support, a Ruby warning would
-    # be captured here with Ruby 2.7 & ensure we fail,
-    # and an error would be raised with Ruby 2.8.0-dev
-    # NOTE: only the first warning will be captured, though, but
-    # having 3 different tests is still better
+    # NOTE: keyword arguments must reach the component constructor
+    # as keywords (not as a trailing positional Hash), without warnings
     storage = nil
     assert_silent do
       Kiba.run(Kiba.parse do
